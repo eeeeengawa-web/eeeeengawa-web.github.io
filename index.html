@@ -41,7 +41,7 @@
             ☆・〇・△ コイン投票ゲーム
           </div>
           <div id="header-subtitle" class="text-[11px] font-medium text-slate-500">
-            5ラウンド制・コインベット（同期モード確認中）
+            5ラウンド制・コインベット
           </div>
         </div>
       </button>
@@ -71,11 +71,11 @@
           <div class="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-bold text-indigo-700">
             <span>5ラウンド制</span>
             <span>•</span>
-            <span>10人×4テーブル</span>
+            <span>合計30コイン</span>
           </div>
           <h1 class="text-2xl font-black tracking-tight text-slate-900">参加者ログイン</h1>
           <p class="mt-2 text-sm text-slate-600">
-            名前とテーブルを入力して参加してください。初期コインは
+            名前を入力して参加してください。初期コインは
             <span class="font-bold text-slate-800">1×3, 2×3, 3×2, 5×1, 10×1</span> です。
           </p>
         </div>
@@ -92,13 +92,6 @@
               placeholder="例：山田太郎"
               class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/10"
             />
-          </div>
-
-          <div>
-            <span class="mb-1.5 block text-xs font-bold text-slate-700">
-              テーブル選択（各卓10人・勝者1名）
-            </span>
-            <div id="login-table-choices" class="grid grid-cols-4 gap-2"></div>
           </div>
 
           <button
@@ -123,11 +116,8 @@
 
     <!-- 2. プレイヤー画面 -->
     <section id="view-player" class="hidden space-y-6">
-      <div class="grid gap-3 sm:grid-cols-4">
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div class="text-xs font-bold text-slate-500">テーブル</div>
-          <div id="player-table-label" class="mt-1 text-xl font-black text-slate-900">Table A</div>
-        </div>
+      <!-- ステータスバー -->
+      <div class="grid gap-3 sm:grid-cols-3">
         <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div class="text-xs font-bold text-slate-500">現在のラウンド</div>
           <div id="player-round-label" class="mt-1 text-xl font-black text-slate-900">R1 / 5</div>
@@ -142,6 +132,7 @@
         </div>
       </div>
 
+      <!-- 手持ちコイン内訳 -->
       <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div class="mb-2.5 flex items-center justify-between">
           <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">手持ちコイン内訳</h2>
@@ -156,7 +147,9 @@
         <p class="mt-1 text-sm text-slate-600">
           次のベットフェイズでは、ここで選んだ記号にしかコインを投票できません。
         </p>
+
         <div id="player-symbol-choices" class="mt-5 grid grid-cols-3 gap-3"></div>
+
         <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
           <div id="player-select-status" class="text-sm font-bold text-slate-600"></div>
           <button
@@ -190,6 +183,7 @@
 
         <div id="player-bet-controls" class="mt-5 space-y-4">
           <div id="player-bet-coin-controls" class="grid gap-3 sm:grid-cols-5"></div>
+
           <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4">
             <div>
               <div class="text-xs font-bold text-slate-500">今回のベット合計（1以上必須）</div>
@@ -212,9 +206,11 @@
               </button>
             </div>
           </div>
+
           <div id="player-bet-status" class="text-sm font-bold text-slate-600"></div>
         </div>
 
+        <!-- 選択フェイズ公開一覧 -->
         <div class="mt-6 border-t border-slate-100 pt-5">
           <h3 class="mb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
             みんなの選択一覧
@@ -234,13 +230,15 @@
           </div>
           <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-800">RESULT</span>
         </div>
+
         <div id="player-result-awards-grid" class="grid gap-3 sm:grid-cols-3"></div>
+
         <p class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-bold text-amber-900">
           ※最高ベットを投票した人に、その記号の投票者数の分だけ記号が付与されます。同点の場合は投票者数を同点者で分配（端数切捨て）します。
         </p>
       </div>
 
-      <!-- 2D. 5ラウンド終了後 -->
+      <!-- 2D. 5ラウンド終了後（記入フェイズ / 終了後アーカイブ） -->
       <div id="player-finished-card" class="hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
         <div id="player-fill-section" class="space-y-5">
           <div class="text-center">
@@ -254,7 +252,9 @@
               手元のビンゴ用紙に獲得した記号を記入してください。
             </p>
           </div>
+
           <div id="player-earned-symbols-grid" class="grid grid-cols-3 gap-3"></div>
+
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
             <div class="font-black text-slate-900">勝利条件（タイブレーク順）</div>
             <ol class="mt-1.5 list-decimal space-y-0.5 pl-4">
@@ -266,6 +266,7 @@
           </div>
         </div>
 
+        <!-- ホストがゲーム終了を押した後に閲覧可能（獲得記号は非表示・各ラウンド集計のみ） -->
         <div id="player-archive-section" class="hidden space-y-4">
           <div class="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -289,57 +290,87 @@
       </div>
     </section>
 
-    <!-- 3. ホスト画面 -->
+    <!-- 3. ホスト（管理者）画面 -->
     <section id="view-host" class="hidden space-y-6">
+      <!-- 上部進行バー -->
       <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="text-xs font-bold text-indigo-600">HOST PC CONSOLE • 4 TABLES</div>
-            <h1 class="text-xl font-black text-slate-900">全テーブル一括進行・監視</h1>
+            <div class="text-xs font-bold text-indigo-600">HOST DASHBOARD</div>
+            <h1 class="text-xl font-black text-slate-900">
+              ラウンド <span id="host-round-num">1</span> / 5
+              <span id="host-phase-badge" class="ml-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-black text-slate-700">
+                選択フェイズ
+              </span>
+            </h1>
           </div>
-          <div id="host-selected-table-badge" class="rounded-2xl bg-slate-100 px-4 py-2 text-xs font-black text-slate-700">
-            詳細表示: Table A
+          <div id="host-selection-progress" class="rounded-2xl bg-indigo-50 px-4 py-2 text-sm font-black text-indigo-700">
+            選択完了: 0 / 0 人
           </div>
         </div>
 
-        <div id="host-tables-overview" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
-
-        <div class="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
-          <button id="btn-to-bet-phase" type="button" class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white hover:bg-indigo-700">
-            全卓：ベットフェイズへ
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="btn-to-bet-phase"
+            type="button"
+            class="rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-black text-white transition hover:bg-indigo-700"
+          >
+            ベットフェイズへ進む
           </button>
-          <button id="btn-announce-result" type="button" class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-black text-white hover:bg-amber-600">
-            全卓：結果発表（赤ハイライト）
+          <button
+            id="btn-announce-result"
+            type="button"
+            class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-black text-white transition hover:bg-amber-600"
+          >
+            結果発表（赤ハイライト）
           </button>
-          <button id="btn-next-round" type="button" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white hover:bg-emerald-700">
-            全卓：次のラウンドへ
+          <button
+            id="btn-next-round"
+            type="button"
+            class="rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black text-white transition hover:bg-emerald-700"
+          >
+            次のラウンドへ
           </button>
-          <button id="btn-to-fill-phase" type="button" class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-black text-white hover:bg-purple-700">
-            全卓：記入フェイズへ
+          <button
+            id="btn-to-fill-phase"
+            type="button"
+            class="rounded-xl bg-purple-600 px-4 py-2.5 text-xs font-black text-white transition hover:bg-purple-700"
+          >
+            記入フェイズへ
           </button>
-          <button id="btn-end-game" type="button" class="rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-black text-white hover:bg-slate-800">
-            全卓：ゲーム終了（結果公開）
+          <button
+            id="btn-end-game"
+            type="button"
+            class="rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-black text-white transition hover:bg-slate-800"
+          >
+            ゲーム終了（結果公開）
           </button>
-          <button id="btn-reset-game" type="button" class="ml-auto rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-black text-rose-700 hover:bg-rose-100">
+          <button
+            id="btn-reset-game"
+            type="button"
+            class="ml-auto rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-black text-rose-700 transition hover:bg-rose-100"
+          >
             全データリセット
           </button>
         </div>
       </div>
 
+      <!-- ラウンド切替タブ -->
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-4">
-          <div id="host-table-tabs" class="flex flex-wrap gap-2"></div>
-          <div id="host-round-tabs" class="flex flex-wrap gap-2"></div>
-        </div>
+        <div id="host-round-tabs" class="flex flex-wrap gap-2"></div>
         <div class="text-xs font-bold text-slate-500">
           <span class="inline-block h-3 w-3 rounded bg-rose-200 align-middle"></span>
           最高ベット（記号付与対象）
         </div>
       </div>
 
+      <!-- ラウンド集計カード -->
       <div id="host-round-summary" class="grid gap-3 sm:grid-cols-3"></div>
+
+      <!-- 記号別・降順ソート投票一覧 -->
       <div id="host-round-details" class="grid gap-4 md:grid-cols-3"></div>
 
+      <!-- 参加者一覧（獲得記号・残コイン） -->
       <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 class="mb-3 text-sm font-black text-slate-900">参加者一覧（獲得記号・残コイン）</h2>
         <div class="overflow-x-auto">
@@ -373,39 +404,25 @@
         class="mt-4 w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold outline-none focus:border-indigo-500 focus:bg-white"
       />
       <div class="mt-4 flex justify-end gap-2">
-        <button id="btn-cancel-admin" type="button" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">
+        <button
+          id="btn-cancel-admin"
+          type="button"
+          class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
+        >
           キャンセル
         </button>
-        <button id="btn-confirm-admin" type="button" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white hover:bg-indigo-700">
+        <button
+          id="btn-confirm-admin"
+          type="button"
+          class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-black text-white hover:bg-indigo-700"
+        >
           入る
         </button>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      onSnapshot
-    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
-    // =========================================================================
-    // Firebase 設定（ここを自分のプロジェクトの値に書き換えてください）
-    // =========================================================================
-    const FIREBASE_CONFIG = {
-      apiKey: 'AIzaSyC4yVnxNdrhRCvs9JJLK0dJCQ4NbkZFQEs',
-      authDomain: 'pizzbingo.firebaseapp.com',
-      databaseURL: 'https://pizzbingo-default-rtdb.firebaseio.com',
-      projectId: 'pizzbingo',
-      storageBucket: 'pizzbingo.firebasestorage.app',
-      messagingSenderId: '864220935976',
-      appId: '1:864220935976:web:f59db82df81719a974821d'
-    };
-    const FIRESTORE_DOC_PATH = ['rooms', 'main_event_4tables'];
-
+  <script>
     // =========================================================================
     // 定数・初期設定
     // =========================================================================
@@ -413,8 +430,6 @@
     const BROADCAST_CHANNEL_NAME = 'coin_vote_game_sync_v1';
     const ADMIN_PASSCODE = '1234';
     const MAX_ROUNDS = 5;
-    const TABLES = ['A', 'B', 'C', 'D'];
-    const TABLE_CAPACITY = 10;
     const SYMBOLS = ['☆', '〇', '△'];
     const COIN_DENOMS = [1, 2, 3, 5, 10];
     const INITIAL_INVENTORY = { 1: 3, 2: 3, 3: 2, 5: 1, 10: 1 };
@@ -423,60 +438,38 @@
     // アプリケーション状態
     // =========================================================================
     let memoryStore = createInitialStore();
-    let currentUser = null;
+    let currentUser = null; // { id, name, role: 'player' | 'host' }
     let activeView = 'login';
-    let loginSelectedTable = 'A';
-    let hostSelectedTable = 'A';
     let hostSelectedRound = 1;
     let playerArchiveRound = 1;
     let selectedTargetForRound = null;
     let draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
     let logoTapTimestamps = [];
     let syncChannel = null;
-    let firestoreDb = null;
-    let firestoreDocRef = null;
-    let firestoreEnabled = false;
-    let lastRemoteUpdatedAt = 0;
-
-    function createTableState() {
-      return { round: 1, phase: 'select', resultAnnouncedRound: 0 };
-    }
 
     function createInitialStore() {
-      const tables = {};
-      TABLES.forEach((t) => {
-        tables[t] = createTableState();
-      });
       return {
-        tables,
+        state: {
+          round: 1,
+          phase: 'select', // 'select' | 'bet' | 'result' | 'fill' | 'ended'
+          resultAnnouncedRound: 0,
+          updatedAt: Date.now()
+        },
         players: {},
-        selections: {},
-        votes: [],
-        updatedAt: Date.now()
-      };
-    }
-
-    function normalizeStore(rawStore) {
-      const tables = {};
-      TABLES.forEach((t) => {
-        tables[t] = { ...createTableState(), ...(rawStore?.tables?.[t] || {}) };
-      });
-      return {
-        tables,
-        players: { ...(rawStore?.players || {}) },
-        selections: { ...(rawStore?.selections || {}) },
-        votes: Array.isArray(rawStore?.votes) ? [...rawStore.votes] : [],
-        updatedAt: Number(rawStore?.updatedAt) || Date.now()
+        selections: {}, // key: `${round}_${playerId}` -> symbol
+        votes: [] // { id, round, playerId, playerName, symbol, coins, total }
       };
     }
 
     // =========================================================================
-    // ストレージ・同期処理（Firestore + BroadcastChannel + localStorage）
+    // ストレージ・同期処理（自動復帰対応）
     // =========================================================================
     function loadSavedSession() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : null;
       } catch (e) {
         return null;
       }
@@ -485,101 +478,72 @@
     function saveSession(session) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-      } catch (e) {}
+      } catch (e) {
+        // ストレージ上限やプライベートモード時は無視
+      }
     }
 
     function clearSavedSession() {
       try {
         localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
+      } catch (e) {
+        // 無視
+      }
     }
 
-    function persistStore(options = {}) {
-      const { skipRemote = false } = options;
-      memoryStore.updatedAt = Date.now();
+    function broadcastSync() {
+      memoryStore.state.updatedAt = Date.now();
       saveSession({
         role: currentUser?.role || null,
         id: currentUser?.id || null,
         name: currentUser?.name || null,
-        tableId: currentUser?.tableId || null,
         store: memoryStore
       });
-
       if (syncChannel) {
         try {
           syncChannel.postMessage({ type: 'sync', store: memoryStore });
-        } catch (e) {}
-      }
-
-      if (!skipRemote && firestoreEnabled && firestoreDocRef) {
-        setDoc(firestoreDocRef, memoryStore, { merge: false }).catch((err) => {
-          console.error('Firestore write failed:', err);
-          showToast('同期エラー：通信状況を確認してください', 'error');
-        });
-      }
-    }
-
-    function initSyncChannels() {
-      if ('BroadcastChannel' in window) {
-        syncChannel = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
-        syncChannel.onmessage = (event) => {
-          const msg = event.data;
-          if (!msg || msg.type !== 'sync' || !msg.store) return;
-          if (Number(msg.store.updatedAt || 0) <= memoryStore.updatedAt) return;
-          memoryStore = normalizeStore(msg.store);
-          renderCurrentView();
-        };
-      }
-
-      const subtitleEl = document.getElementById('header-subtitle');
-      const hasConfig = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-      if (!hasConfig) {
-        subtitleEl.textContent = '5ラウンド制・ローカル同期（Firestore未設定）';
-        return;
-      }
-
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        firestoreDb = getFirestore(app);
-        firestoreDocRef = doc(firestoreDb, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]);
-        firestoreEnabled = true;
-        subtitleEl.textContent = '5ラウンド制・Firestoreリアルタイム同期中';
-
-        onSnapshot(firestoreDocRef, (snap) => {
-          if (!snap.exists()) return;
-          const remote = normalizeStore(snap.data());
-          if (remote.updatedAt <= lastRemoteUpdatedAt) return;
-          lastRemoteUpdatedAt = remote.updatedAt;
-          memoryStore = remote;
-          saveSession({
-            role: currentUser?.role || null,
-            id: currentUser?.id || null,
-            name: currentUser?.name || null,
-            tableId: currentUser?.tableId || null,
-            store: memoryStore
-          });
-          renderCurrentView();
-        });
-      } catch (err) {
-        console.error('Firestore init failed:', err);
-        subtitleEl.textContent = '5ラウンド制・ローカル同期（接続失敗）';
+        } catch (e) {
+          // 無視
+        }
       }
     }
 
     function restoreFromStorageIfAvailable() {
       const saved = loadSavedSession();
       if (!saved || !saved.store) return false;
-      memoryStore = normalizeStore(saved.store);
+      memoryStore = {
+        state: { ...createInitialStore().state, ...(saved.store.state || {}) },
+        players: { ...(saved.store.players || {}) },
+        selections: { ...(saved.store.selections || {}) },
+        votes: Array.isArray(saved.store.votes) ? [...saved.store.votes] : []
+      };
       if (saved.role === 'host') {
-        currentUser = { id: 'host_admin', name: 'ホスト', tableId: 'A', role: 'host' };
+        currentUser = { id: 'host_admin', name: 'ホスト', role: 'host' };
         return true;
       }
       if (saved.role === 'player' && saved.id && memoryStore.players[saved.id]) {
         const p = memoryStore.players[saved.id];
-        currentUser = { id: p.id, name: p.name, tableId: p.tableId || 'A', role: 'player' };
+        currentUser = { id: p.id, name: p.name, role: 'player' };
         return true;
       }
       return false;
+    }
+
+    function initSyncChannel() {
+      if ('BroadcastChannel' in window) {
+        syncChannel = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
+        syncChannel.onmessage = (event) => {
+          const msg = event.data;
+          if (!msg || msg.type !== 'sync' || !msg.store) return;
+          memoryStore = {
+            state: { ...createInitialStore().state, ...(msg.store.state || {}) },
+            players: { ...(msg.store.players || {}) },
+            selections: { ...(msg.store.selections || {}) },
+            votes: Array.isArray(msg.store.votes) ? [...msg.store.votes] : []
+          };
+          renderCurrentView();
+        };
+      }
     }
 
     // =========================================================================
@@ -610,21 +574,31 @@
         .reduce((sum, v) => sum + (Number(v.total) || 0), 0);
     }
 
-    function computeRoundAwards(tableId, round) {
-      const roundVotes = memoryStore.votes.filter(
-        (v) => (v.tableId || 'A') === tableId && v.round === round
-      );
+    /**
+     * 指定ラウンドまでの集計を計算する
+     * - 各記号ごとに最多ベット者へ「その記号の投票者数」を付与
+     * - 同点時は Math.floor(voterCount / tiedCount) で分配（端数切捨て）
+     */
+    function computeRoundAwards(round) {
+      const roundVotes = memoryStore.votes.filter((v) => v.round === round);
       const bySymbol = {};
+
       SYMBOLS.forEach((sym) => {
-        const list = roundVotes.filter((v) => v.symbol === sym).sort((a, b) => b.total - a.total);
+        const list = roundVotes
+          .filter((v) => v.symbol === sym)
+          .sort((a, b) => b.total - a.total);
         const voterCount = list.length;
         const maxBet = voterCount > 0 ? list[0].total : 0;
-        const winners = maxBet > 0 ? list.filter((v) => v.total === maxBet) : [];
-        const sharePerWinner = winners.length > 0 ? Math.floor(voterCount / winners.length) : 0;
+        const winners =
+          maxBet > 0 ? list.filter((v) => v.total === maxBet) : [];
+        const sharePerWinner =
+          winners.length > 0 ? Math.floor(voterCount / winners.length) : 0;
+
         const awardMap = {};
         winners.forEach((w) => {
           awardMap[w.playerId] = sharePerWinner;
         });
+
         bySymbol[sym] = {
           votes: list,
           voterCount,
@@ -634,20 +608,21 @@
           awardMap
         };
       });
+
       return bySymbol;
     }
 
-    function computeCumulativeAwardsUpTo(tableId, maxRound) {
+    function computeCumulativeAwardsUpTo(maxRound) {
       const totals = {};
-      Object.values(memoryStore.players)
-        .filter((p) => (p.tableId || 'A') === tableId)
-        .forEach((p) => {
-          totals[p.id] = { '☆': 0, '〇': 0, '△': 0 };
-        });
+      Object.keys(memoryStore.players).forEach((pid) => {
+        totals[pid] = { '☆': 0, '〇': 0, '△': 0 };
+      });
+
       for (let r = 1; r <= maxRound; r++) {
-        const roundAwards = computeRoundAwards(tableId, r);
+        const roundAwards = computeRoundAwards(r);
         SYMBOLS.forEach((sym) => {
-          Object.entries(roundAwards[sym].awardMap).forEach(([pid, count]) => {
+          const awardMap = roundAwards[sym].awardMap;
+          Object.entries(awardMap).forEach(([pid, count]) => {
             if (!totals[pid]) totals[pid] = { '☆': 0, '〇': 0, '△': 0 };
             totals[pid][sym] += count;
           });
@@ -658,12 +633,18 @@
 
     function getPhaseLabel(phase) {
       switch (phase) {
-        case 'select': return '記号選択';
-        case 'bet': return 'コインベット';
-        case 'result': return '結果発表';
-        case 'fill': return '記入フェイズ';
-        case 'ended': return 'ゲーム終了';
-        default: return phase;
+        case 'select':
+          return '記号選択';
+        case 'bet':
+          return 'コインベット';
+        case 'result':
+          return '結果発表';
+        case 'fill':
+          return '記入フェイズ';
+        case 'ended':
+          return 'ゲーム終了';
+        default:
+          return phase;
       }
     }
 
@@ -678,53 +659,25 @@
 
       const badge = document.getElementById('header-user-badge');
       const leaveBtn = document.getElementById('btn-leave-room');
+
       if (currentUser && viewName !== 'login') {
-        badge.textContent =
-          currentUser.role === 'host'
-            ? 'ホストモード（全4卓）'
-            : `Table ${currentUser.tableId} • ${currentUser.name}`;
+        badge.textContent = currentUser.role === 'host' ? 'ホストモード' : `${currentUser.name}`;
         badge.classList.remove('hidden');
         leaveBtn.classList.remove('hidden');
       } else {
         badge.classList.add('hidden');
         leaveBtn.classList.add('hidden');
       }
+
       renderCurrentView();
     }
 
-    function renderLoginTableChoices() {
-      const el = document.getElementById('login-table-choices');
-      if (!el) return;
-      el.innerHTML = TABLES.map((t) => {
-        const count = Object.values(memoryStore.players).filter(
-          (p) => p.id !== 'host_admin' && (p.tableId || 'A') === t
-        ).length;
-        const active = loginSelectedTable === t;
-        return `
-          <button
-            type="button"
-            data-table="${t}"
-            class="login-table-btn rounded-2xl border-2 py-2.5 text-center transition ${
-              active ? 'border-indigo-600 bg-indigo-50 text-indigo-700' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-            }"
-          >
-            <div class="text-xs font-black">Table ${t}</div>
-            <div class="text-[10px] font-bold text-slate-500">${count}/${TABLE_CAPACITY}人</div>
-          </button>
-        `;
-      }).join('');
-      el.querySelectorAll('.login-table-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          loginSelectedTable = btn.dataset.table;
-          renderLoginTableChoices();
-        });
-      });
-    }
-
     function renderCurrentView() {
-      if (activeView === 'login') renderLoginTableChoices();
-      else if (activeView === 'player') renderPlayerView();
-      else if (activeView === 'host') renderHostView();
+      if (activeView === 'player') {
+        renderPlayerView();
+      } else if (activeView === 'host') {
+        renderHostView();
+      }
     }
 
     function renderPlayerView() {
@@ -735,22 +688,22 @@
         return;
       }
 
-      const tableId = player.tableId || 'A';
-      const tableState = memoryStore.tables[tableId] || createTableState();
-      const round = tableState.round;
-      const phase = tableState.phase;
-      const mySelection = memoryStore.selections[`${tableId}_${round}_${player.id}`] || null;
+      const round = memoryStore.state.round;
+      const phase = memoryStore.state.phase;
+      const selKey = `${round}_${player.id}`;
+      const mySelection = memoryStore.selections[selKey] || null;
       const existingVote = memoryStore.votes.find(
-        (v) => (v.tableId || 'A') === tableId && v.round === round && v.playerId === player.id
+        (v) => v.round === round && v.playerId === player.id
       );
 
-      document.getElementById('player-table-label').textContent = `Table ${tableId}`;
       document.getElementById('player-round-label').textContent = `R${round} / ${MAX_ROUNDS}`;
       document.getElementById('player-phase-label').textContent = getPhaseLabel(phase);
       document.getElementById('player-total-coins').textContent = String(getInventoryTotal(player.inventory));
       document.getElementById('player-spent-summary').textContent = `累計ベット: ${getPlayerSpentTotal(player.id)}`;
 
-      document.getElementById('player-inventory-chips').innerHTML = COIN_DENOMS.map((d) => {
+      // 手持ちコイン内訳
+      const invContainer = document.getElementById('player-inventory-chips');
+      invContainer.innerHTML = COIN_DENOMS.map((d) => {
         const cnt = Number(player.inventory[d]) || 0;
         return `
           <div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold">
@@ -760,13 +713,20 @@
         `;
       }).join('');
 
-      document.getElementById('player-select-card').classList.toggle('hidden', phase !== 'select');
-      document.getElementById('player-bet-card').classList.toggle('hidden', phase !== 'bet');
-      document.getElementById('player-result-card').classList.toggle('hidden', phase !== 'result');
-      document.getElementById('player-finished-card').classList.toggle('hidden', phase !== 'fill' && phase !== 'ended');
+      const selectCard = document.getElementById('player-select-card');
+      const betCard = document.getElementById('player-bet-card');
+      const resultCard = document.getElementById('player-result-card');
+      const finishedCard = document.getElementById('player-finished-card');
+
+      selectCard.classList.toggle('hidden', phase !== 'select');
+      betCard.classList.toggle('hidden', phase !== 'bet');
+      resultCard.classList.toggle('hidden', phase !== 'result');
+      finishedCard.classList.toggle('hidden', phase !== 'fill' && phase !== 'ended');
 
       if (phase === 'select') {
-        if (!selectedTargetForRound && mySelection) selectedTargetForRound = mySelection;
+        if (!selectedTargetForRound && mySelection) {
+          selectedTargetForRound = mySelection;
+        }
         const choicesEl = document.getElementById('player-symbol-choices');
         choicesEl.innerHTML = SYMBOLS.map((sym) => {
           const active = selectedTargetForRound === sym;
@@ -775,7 +735,9 @@
               type="button"
               data-symbol="${sym}"
               class="player-symbol-btn flex flex-col items-center justify-center rounded-2xl border-2 py-5 text-3xl font-black transition ${
-                active ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-sm' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
+                active
+                  ? 'border-indigo-600 bg-indigo-50 text-indigo-700 shadow-sm'
+                  : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300'
               }"
             >
               <span>${sym}</span>
@@ -783,18 +745,25 @@
             </button>
           `;
         }).join('');
+
         choicesEl.querySelectorAll('.player-symbol-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             selectedTargetForRound = btn.dataset.symbol;
             renderPlayerView();
           });
         });
+
         const statusEl = document.getElementById('player-select-status');
         const submitBtn = document.getElementById('btn-submit-selection');
-        statusEl.textContent = mySelection
-          ? `送信済み: 「${mySelection}」で待機中`
-          : selectedTargetForRound ? `「${selectedTargetForRound}」を選択中` : '記号を1つ選んでください';
-        submitBtn.textContent = mySelection ? '選択を更新する' : '選択を送信する';
+        if (mySelection) {
+          statusEl.textContent = `送信済み: 「${mySelection}」で待機中`;
+          submitBtn.textContent = '選択を更新する';
+        } else {
+          statusEl.textContent = selectedTargetForRound
+            ? `「${selectedTargetForRound}」を選択中`
+            : '記号を1つ選んでください';
+          submitBtn.textContent = '選択を送信する';
+        }
         submitBtn.disabled = !selectedTargetForRound;
       } else if (phase === 'bet') {
         const lockedBadge = document.getElementById('player-locked-symbol-badge');
@@ -822,9 +791,19 @@
                 <div class="text-xs font-black text-indigo-700">${d}コイン</div>
                 <div class="text-[11px] text-slate-500">残 ${maxAvail}枚</div>
                 <div class="mt-2 flex items-center justify-center gap-1.5">
-                  <button type="button" data-denom="${d}" data-delta="-1" class="coin-step-btn flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-black text-slate-700 hover:bg-slate-100">-</button>
+                  <button
+                    type="button"
+                    data-denom="${d}"
+                    data-delta="-1"
+                    class="coin-step-btn flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-black text-slate-700 hover:bg-slate-100"
+                  >-</button>
                   <span class="w-6 text-sm font-black text-slate-900">${draft}</span>
-                  <button type="button" data-denom="${d}" data-delta="1" class="coin-step-btn flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-black text-slate-700 hover:bg-slate-100">+</button>
+                  <button
+                    type="button"
+                    data-denom="${d}"
+                    data-delta="1"
+                    class="coin-step-btn flex h-7 w-7 items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-black text-slate-700 hover:bg-slate-100"
+                  >+</button>
                 </div>
               </div>
             `;
@@ -832,7 +811,10 @@
 
           coinControlsEl.querySelectorAll('.coin-step-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
-              if (existingVote) return showToast('このラウンドはすでにベット確定済みです', 'error');
+              if (existingVote) {
+                showToast('このラウンドはすでにベット確定済みです', 'error');
+                return;
+              }
               const denom = Number(btn.dataset.denom);
               const delta = Number(btn.dataset.delta);
               const maxAvail = Number(player.inventory[denom]) || 0;
@@ -843,12 +825,16 @@
             });
           });
 
-          const draftSum = COIN_DENOMS.reduce((sum, d) => sum + (Number(draftCoins[d]) || 0) * d, 0);
+          const draftSum = COIN_DENOMS.reduce(
+            (sum, d) => sum + (Number(draftCoins[d]) || 0) * d,
+            0
+          );
           document.getElementById('player-bet-sum').textContent = String(existingVote ? existingVote.total : draftSum);
 
           const submitVoteBtn = document.getElementById('btn-submit-vote');
           const clearDraftBtn = document.getElementById('btn-clear-draft');
           const betStatusEl = document.getElementById('player-bet-status');
+
           if (existingVote) {
             submitVoteBtn.disabled = true;
             clearDraftBtn.disabled = true;
@@ -858,17 +844,17 @@
             submitVoteBtn.disabled = draftSum <= 0;
             clearDraftBtn.disabled = false;
             submitVoteBtn.textContent = 'ベットを確定する';
-            betStatusEl.textContent = draftSum <= 0 ? '1コイン以上を指定してください。' : `合計 ${draftSum} コインで確定できます。`;
+            betStatusEl.textContent =
+              draftSum <= 0 ? '1コイン以上を指定してください。' : `合計 ${draftSum} コインで確定できます。`;
           }
         }
 
+        // みんなの選択一覧を公開
         const pubEl = document.getElementById('player-public-selections');
-        const playersList = Object.values(memoryStore.players).filter(
-          (p) => p.id !== 'host_admin' && (p.tableId || 'A') === tableId
-        );
+        const playersList = Object.values(memoryStore.players).filter((p) => p.id !== 'host_admin');
         pubEl.innerHTML = SYMBOLS.map((sym) => {
           const names = playersList
-            .filter((p) => memoryStore.selections[`${tableId}_${round}_${p.id}`] === sym)
+            .filter((p) => memoryStore.selections[`${round}_${p.id}`] === sym)
             .map((p) => p.name);
           return `
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3">
@@ -877,39 +863,55 @@
                 <span class="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-slate-600">${names.length}人</span>
               </div>
               <div class="mt-2 flex flex-wrap gap-1">
-                ${names.length ? names.map((n) => `<span class="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">${n}</span>`).join('') : '<span class="text-xs text-slate-400">なし</span>'}
+                ${
+                  names.length
+                    ? names.map((n) => `<span class="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">${n}</span>`).join('')
+                    : '<span class="text-xs text-slate-400">なし</span>'
+                }
               </div>
             </div>
           `;
         }).join('');
       } else if (phase === 'result') {
-        const targetRound = tableState.resultAnnouncedRound || round;
-        const awards = computeRoundAwards(tableId, targetRound);
-        document.getElementById('player-result-awards-grid').innerHTML = SYMBOLS.map((sym) => {
+        const targetRound = memoryStore.state.resultAnnouncedRound || round;
+        const awards = computeRoundAwards(targetRound);
+        const grid = document.getElementById('player-result-awards-grid');
+        grid.innerHTML = SYMBOLS.map((sym) => {
           const info = awards[sym];
           const myVote = memoryStore.votes.find(
-            (v) => (v.tableId || 'A') === tableId && v.round === targetRound && v.playerId === player.id && v.symbol === sym
+            (v) => v.round === targetRound && v.playerId === player.id && v.symbol === sym
           );
           return `
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <div class="flex items-center justify-between">
                 <span class="text-2xl font-black">${sym}</span>
-                <span class="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-slate-600">投票者 ${info.voterCount}人</span>
+                <span class="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-slate-600">
+                  投票者 ${info.voterCount}人
+                </span>
               </div>
               <div class="mt-3 text-xs font-bold text-slate-500">最高ベット数</div>
               <div class="text-2xl font-black text-indigo-700">${info.maxBet}</div>
-              <div class="mt-2 text-xs font-semibold text-slate-600">あなたのベット: ${myVote ? myVote.total : 0}</div>
+              <div class="mt-2 text-xs font-semibold text-slate-600">
+                あなたのベット: ${myVote ? myVote.total : 0}
+              </div>
             </div>
           `;
         }).join('');
       } else if (phase === 'fill' || phase === 'ended') {
         const fillSection = document.getElementById('player-fill-section');
         const archiveSection = document.getElementById('player-archive-section');
+
         if (phase === 'fill') {
-          const cum = computeCumulativeAwardsUpTo(tableId, MAX_ROUNDS);
+          const cum = computeCumulativeAwardsUpTo(MAX_ROUNDS);
           const myTotals = cum[player.id] || { '☆': 0, '〇': 0, '△': 0 };
+
           fillSection.classList.remove('hidden');
           archiveSection.classList.add('hidden');
+
+          document.getElementById('player-finished-title').textContent = '記入フェイズ：あなたの獲得記号';
+          document.getElementById('player-finished-subtitle').textContent =
+            '手元のビンゴ用紙に獲得した記号を記入してください。';
+
           document.getElementById('player-earned-symbols-grid').innerHTML = SYMBOLS.map((sym) => `
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-center">
               <div class="text-2xl font-black">${sym}</div>
@@ -918,122 +920,40 @@
             </div>
           `).join('');
         } else {
+          // ゲーム終了後は獲得記号・勝利条件を非表示にし、各ラウンドの集計結果のみ表示
           fillSection.classList.add('hidden');
           archiveSection.classList.remove('hidden');
-          document.getElementById('player-archive-round-indicator').textContent = `ラウンド ${playerArchiveRound} / ${MAX_ROUNDS}`;
+          document.getElementById('player-archive-round-indicator').textContent =
+            `ラウンド ${playerArchiveRound} / ${MAX_ROUNDS}`;
+
           renderRoundArchive(
-            tableId,
             document.getElementById('player-archive-tabs'),
             document.getElementById('player-archive-body'),
             playerArchiveRound,
             (r) => {
               playerArchiveRound = r;
               renderPlayerView();
-            },
-            true
+            }
           );
         }
       }
     }
 
-    function renderRoundArchive(tableId, tabsEl, bodyEl, selectedRound, onSelect, showHighlight) {
-      tabsEl.innerHTML = Array.from({ length: MAX_ROUNDS }, (_, i) => i + 1).map((r) => {
-        const active = r === selectedRound;
-        return `<button type="button" data-r="${r}" class="rounded-xl px-4 py-2 text-xs font-black transition ${active ? 'bg-indigo-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">ラウンド ${r}</button>`;
-      }).join('');
-      tabsEl.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => onSelect(Number(btn.dataset.r)));
-      });
-
-      const awards = computeRoundAwards(tableId, selectedRound);
-      bodyEl.innerHTML = `
-        <div class="grid gap-3 sm:grid-cols-3">
-          ${SYMBOLS.map((sym) => {
-            const info = awards[sym];
-            return `
-              <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div class="flex items-center justify-between">
-                  <span class="text-2xl font-black">${sym}</span>
-                  <span class="text-xs font-bold text-slate-500">投票者 ${info.voterCount}人</span>
-                </div>
-                <div class="mt-2 text-xs font-bold text-slate-500">最高ベット</div>
-                <div class="text-2xl font-black text-rose-600">${info.maxBet}</div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        <div class="grid gap-3 md:grid-cols-3">
-          ${SYMBOLS.map((sym) => {
-            const info = awards[sym];
-            return `
-              <div class="rounded-2xl border border-slate-200 bg-white p-4">
-                <div class="mb-2 flex items-center justify-between">
-                  <h4 class="text-sm font-black text-slate-900">${sym} の投票（降順）</h4>
-                  <span class="text-xs font-bold text-slate-500">${info.votes.length}件</span>
-                </div>
-                <ul class="space-y-1.5 text-xs">
-                  ${info.votes.length ? info.votes.map((v) => {
-                    const isWinner = showHighlight && info.winnerIds.includes(v.playerId);
-                    return `<li class="flex items-center justify-between rounded-xl px-3 py-2 ${isWinner ? 'bg-rose-100 font-black text-rose-900 ring-1 ring-rose-300' : 'bg-slate-50 text-slate-800'}"><span>${v.playerName}</span><span>${v.total} コイン</span></li>`;
-                  }).join('') : '<li class="text-slate-400">投票なし</li>'}
-                </ul>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    function renderHostView() {
-      const tableState = memoryStore.tables[hostSelectedTable] || createTableState();
-      const playersList = Object.values(memoryStore.players).filter(
-        (p) => p.id !== 'host_admin' && (p.tableId || 'A') === hostSelectedTable
-      );
-
-      document.getElementById('host-selected-table-badge').textContent =
-        `詳細表示: Table ${hostSelectedTable}（R${tableState.round}・${getPhaseLabel(tableState.phase)}）`;
-
-      const overviewEl = document.getElementById('host-tables-overview');
-      overviewEl.innerHTML = TABLES.map((t) => {
-        const ts = memoryStore.tables[t] || createTableState();
-        const tPlayers = Object.values(memoryStore.players).filter(
-          (p) => p.id !== 'host_admin' && (p.tableId || 'A') === t
-        );
-        const selCount = tPlayers.filter((p) => Boolean(memoryStore.selections[`${t}_${ts.round}_${p.id}`])).length;
-        const voteCount = memoryStore.votes.filter((v) => (v.tableId || 'A') === t && v.round === ts.round).length;
-        const isSelected = hostSelectedTable === t;
-        return `
-          <button type="button" data-table="${t}" class="host-overview-card rounded-2xl border-2 p-4 text-left transition ${isSelected ? 'border-indigo-600 bg-indigo-50/60 shadow-sm' : 'border-slate-200 bg-slate-50 hover:border-slate-300'}">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-black text-slate-900">Table ${t}</span>
-              <span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-black text-indigo-700">R${ts.round} • ${getPhaseLabel(ts.phase)}</span>
-            </div>
-            <div class="mt-3 flex items-center justify-between text-xs font-bold text-slate-600">
-              <span>参加 ${tPlayers.length}/${TABLE_CAPACITY}</span>
-              <span>選択 ${selCount}/${tPlayers.length}</span>
-              <span>投票 ${voteCount}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-      overviewEl.querySelectorAll('.host-overview-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          hostSelectedTable = card.dataset.table;
-          renderHostView();
-        });
-      });
-
-      const tableTabsEl = document.getElementById('host-table-tabs');
-      tableTabsEl.innerHTML = TABLES.map((t) => `<button type="button" data-table="${t}" class="rounded-xl px-3.5 py-2 text-xs font-black transition ${hostSelectedTable === t ? 'bg-slate-900 text-white' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">Table ${t}</button>`).join('');
-      tableTabsEl.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          hostSelectedTable = btn.dataset.table;
-          renderHostView();
-        });
-      });
-
-      const tabsEl = document.getElementById('host-round-tabs');
-      tabsEl.innerHTML = Array.from({ length: MAX_ROUNDS }, (_, i) => i + 1).map((r) => `<button type="button" data-r="${r}" class="rounded-xl px-4 py-2 text-xs font-black transition ${hostSelectedRound === r ? 'bg-indigo-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'}">ラウンド ${r}</button>`).join('');
+    function renderRoundArchive(tabsEl, bodyEl, selectedRound, onSelect) {
+      tabsEl.innerHTML = Array.from({ length: MAX_ROUNDS }, (_, i) => i + 1)
+        .map((r) => {
+          const active = r === selectedRound;
+          return `
+            <button
+              type="button"
+              data-r="${r}"
+              class="rounded-xl px-4 py-2 text-xs font-black transition ${
+                active ? 'bg-indigo-600 text-white shadow-sm' : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+              }"
+            >ラウンド ${r}</button>
+          `;
+        })
+        .join('');
       tabsEl.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
           hostSelectedRound = Number(btn.dataset.r);
@@ -1041,12 +961,10 @@
         });
       });
 
-      const awards = computeRoundAwards(hostSelectedTable, hostSelectedRound);
-      const showHighlight =
-        (tableState.resultAnnouncedRound || 0) >= hostSelectedRound ||
-        tableState.phase === 'result' ||
-        tableState.phase === 'ended';
+      const awards = computeRoundAwards(hostSelectedRound);
+      const showHighlight = memoryStore.state.resultAnnouncedRound >= hostSelectedRound || phase === 'result' || phase === 'ended';
 
+      // サマリーカード
       document.getElementById('host-round-summary').innerHTML = SYMBOLS.map((sym) => {
         const info = awards[sym];
         return `
@@ -1057,11 +975,14 @@
             </div>
             <div class="mt-2 text-xs font-bold text-slate-500">最高ベット</div>
             <div class="text-2xl font-black text-rose-600">${info.maxBet}</div>
-            <div class="mt-1 text-xs text-slate-600">付与数/人: <span class="font-bold">${info.sharePerWinner}</span></div>
+            <div class="mt-1 text-xs text-slate-600">
+              付与数/人: <span class="font-bold">${info.sharePerWinner}</span>
+            </div>
           </div>
         `;
       }).join('');
 
+      // 記号別・降順ソート投票一覧（赤ハイライトのみ、黄色なし）
       document.getElementById('host-round-details').innerHTML = SYMBOLS.map((sym) => {
         const info = awards[sym];
         return `
@@ -1071,35 +992,54 @@
               <span class="text-xs font-bold text-slate-500">${info.votes.length}件</span>
             </div>
             <ul class="space-y-1.5 text-xs">
-              ${info.votes.length ? info.votes.map((v) => {
-                const isWinner = showHighlight && info.winnerIds.includes(v.playerId);
-                return `<li class="flex items-center justify-between rounded-xl px-3 py-2 ${isWinner ? 'bg-rose-100 font-black text-rose-900 ring-1 ring-rose-300' : 'bg-slate-50 text-slate-800'}"><span>${v.playerName}</span><span>${v.total} コイン</span></li>`;
-              }).join('') : '<li class="text-slate-400">投票はまだありません</li>'}
+              ${
+                info.votes.length
+                  ? info.votes
+                      .map((v) => {
+                        const isWinner = showHighlight && info.winnerIds.includes(v.playerId);
+                        return `
+                          <li class="flex items-center justify-between rounded-xl px-3 py-2 ${
+                            isWinner
+                              ? 'bg-rose-100 font-black text-rose-900 ring-1 ring-rose-300'
+                              : 'bg-slate-50 text-slate-800'
+                          }">
+                            <span>${v.playerName}</span>
+                            <span>${v.total} コイン</span>
+                          </li>
+                        `;
+                      })
+                      .join('')
+                  : '<li class="text-slate-400">投票はまだありません</li>'
+              }
             </ul>
           </div>
         `;
       }).join('');
 
-      const cum = computeCumulativeAwardsUpTo(hostSelectedTable, MAX_ROUNDS);
-      document.getElementById('host-players-tbody').innerHTML = playersList.map((p) => {
-        const t = cum[p.id] || { '☆': 0, '〇': 0, '△': 0 };
-        return `
-          <tr>
-            <td class="py-2 pr-3 font-bold text-slate-900">${p.name}</td>
-            <td class="py-2 px-2 font-bold">${t['☆']}</td>
-            <td class="py-2 px-2 font-bold">${t['〇']}</td>
-            <td class="py-2 px-2 font-bold">${t['△']}</td>
-            <td class="py-2 px-2 font-bold text-emerald-700">${getInventoryTotal(p.inventory)}</td>
-            <td class="py-2 pl-2 font-semibold text-slate-600">${getPlayerSpentTotal(p.id)}</td>
-          </tr>
-        `;
-      }).join('');
+      // 参加者一覧
+      const cum = computeCumulativeAwardsUpTo(MAX_ROUNDS);
+      document.getElementById('host-players-tbody').innerHTML = playersList
+        .map((p) => {
+          const t = cum[p.id] || { '☆': 0, '〇': 0, '△': 0 };
+          return `
+            <tr>
+              <td class="py-2 pr-3 font-bold text-slate-900">${p.name}</td>
+              <td class="py-2 px-2 font-bold">${t['☆']}</td>
+              <td class="py-2 px-2 font-bold">${t['〇']}</td>
+              <td class="py-2 px-2 font-bold">${t['△']}</td>
+              <td class="py-2 px-2 font-bold text-emerald-700">${getInventoryTotal(p.inventory)}</td>
+              <td class="py-2 pl-2 font-semibold text-slate-600">${getPlayerSpentTotal(p.id)}</td>
+            </tr>
+          `;
+        })
+        .join('');
     }
 
     // =========================================================================
     // イベント登録
     // =========================================================================
     function initEvents() {
+      // 隠し管理者アクセス（3秒以内に5回タップ）
       document.getElementById('brand-logo-btn').addEventListener('click', () => {
         const now = Date.now();
         logoTapTimestamps = logoTapTimestamps.filter((t) => now - t < 3000);
@@ -1110,90 +1050,111 @@
         }
       });
 
+      // 参加者ログイン（同一名は自動復帰）
       document.getElementById('btn-join-player').addEventListener('click', () => {
-        const name = document.getElementById('player-name-input').value.trim();
-        if (!name) return showToast('名前を入力してください', 'error');
+        const nameInput = document.getElementById('player-name-input');
+        const name = nameInput.value.trim();
+        if (!name) {
+          showToast('名前を入力してください', 'error');
+          return;
+        }
 
-        const tableId = loginSelectedTable || 'A';
-        const tablePlayers = Object.values(memoryStore.players).filter(
-          (p) => p.id !== 'host_admin' && (p.tableId || 'A') === tableId
+        const existing = Object.values(memoryStore.players).find(
+          (p) => p.id !== 'host_admin' && p.name === name
         );
-        const existing = tablePlayers.find((p) => p.name === name);
 
         let player;
         if (existing) {
           player = existing;
-          showToast(`Table ${tableId} の ${name} さんに復帰しました`, 'success');
+          showToast(`${name} さんのデータに復帰しました`, 'success');
         } else {
-          if (tablePlayers.length >= TABLE_CAPACITY) {
-            return showToast(`Table ${tableId} は満員（${TABLE_CAPACITY}人）です`, 'error');
-          }
           const id = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
-          player = { id, name, tableId, inventory: { ...INITIAL_INVENTORY }, joinedAt: Date.now() };
+          player = {
+            id,
+            name,
+            inventory: { ...INITIAL_INVENTORY },
+            joinedAt: Date.now()
+          };
           memoryStore.players[id] = player;
-          showToast(`Table ${tableId} に ${name} さんとして参加しました`, 'success');
+          showToast(`${name} さんとして参加しました`, 'success');
         }
 
-        currentUser = { id: player.id, name: player.name, tableId, role: 'player' };
+        currentUser = { id: player.id, name: player.name, role: 'player' };
         selectedTargetForRound = null;
         draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
-        persistStore();
+        broadcastSync();
         switchView('player');
       });
 
+      // 退出
       document.getElementById('btn-leave-room').addEventListener('click', () => {
         currentUser = null;
         clearSavedSession();
         switchView('login');
       });
 
+      // 記号選択送信
       document.getElementById('btn-submit-selection').addEventListener('click', () => {
-        if (!currentUser || currentUser.role !== 'player' || !selectedTargetForRound) return;
-        const tableId = currentUser.tableId || 'A';
-        const round = (memoryStore.tables[tableId] || createTableState()).round;
-        memoryStore.selections[`${tableId}_${round}_${currentUser.id}`] = selectedTargetForRound;
-        persistStore();
+        if (!currentUser || currentUser.role !== 'player') return;
+        if (!selectedTargetForRound) return;
+        const round = memoryStore.state.round;
+        memoryStore.selections[`${round}_${currentUser.id}`] = selectedTargetForRound;
+        broadcastSync();
         showToast(`「${selectedTargetForRound}」を選択しました`, 'success');
         renderPlayerView();
       });
 
+      // ベット下書きリセット
       document.getElementById('btn-clear-draft').addEventListener('click', () => {
         draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
         renderPlayerView();
       });
 
+      // ベット確定
       document.getElementById('btn-submit-vote').addEventListener('click', () => {
         if (!currentUser || currentUser.role !== 'player') return;
         const player = memoryStore.players[currentUser.id];
         if (!player) return;
 
-        const tableId = player.tableId || 'A';
-        const round = (memoryStore.tables[tableId] || createTableState()).round;
-        const mySelection = memoryStore.selections[`${tableId}_${round}_${player.id}`];
-        if (!mySelection) return showToast('選択フェイズで未選択のため投票できません', 'error');
+        const round = memoryStore.state.round;
+        const mySelection = memoryStore.selections[`${round}_${player.id}`];
+        if (!mySelection) {
+          showToast('選択フェイズで未選択のため投票できません', 'error');
+          return;
+        }
 
         const already = memoryStore.votes.some(
-          (v) => (v.tableId || 'A') === tableId && v.round === round && v.playerId === player.id
+          (v) => v.round === round && v.playerId === player.id
         );
-        if (already) return showToast('このラウンドはすでに投票済みです', 'error');
+        if (already) {
+          showToast('このラウンドはすでに投票済みです', 'error');
+          return;
+        }
 
         let total = 0;
         const usedCoins = {};
         for (const d of COIN_DENOMS) {
           const cnt = Number(draftCoins[d]) || 0;
           const avail = Number(player.inventory[d]) || 0;
-          if (cnt > avail) return showToast(`${d}コインの所持枚数を超えています`, 'error');
+          if (cnt > avail) {
+            showToast(`${d}コインの所持枚数を超えています`, 'error');
+            return;
+          }
           usedCoins[d] = cnt;
           total += cnt * d;
         }
-        if (total <= 0) return showToast('0コイン投票はできません。1コイン以上を指定してください', 'error');
+
+        if (total <= 0) {
+          showToast('0コイン投票はできません。1コイン以上を指定してください', 'error');
+          return;
+        }
 
         for (const d of COIN_DENOMS) {
           player.inventory[d] = (Number(player.inventory[d]) || 0) - usedCoins[d];
         }
+
         memoryStore.votes.push({
           id: 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
-          tableId,
           round,
           playerId: player.id,
           playerName: player.name,
@@ -1201,56 +1162,55 @@
           coins: usedCoins,
           total
         });
+
         draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
-        persistStore();
+        broadcastSync();
         showToast(`「${mySelection}」に ${total} コインをベットしました`, 'success');
         renderPlayerView();
       });
 
+      // ホスト進行ボタン
       document.getElementById('btn-to-bet-phase').addEventListener('click', () => {
-        TABLES.forEach((t) => { memoryStore.tables[t].phase = 'bet'; });
-        persistStore();
+        memoryStore.state.phase = 'bet';
+        broadcastSync();
         renderHostView();
       });
 
       document.getElementById('btn-announce-result').addEventListener('click', () => {
-        TABLES.forEach((t) => {
-          const ts = memoryStore.tables[t];
-          ts.phase = 'result';
-          ts.resultAnnouncedRound = Math.max(ts.resultAnnouncedRound || 0, ts.round);
-        });
-        hostSelectedRound = (memoryStore.tables[hostSelectedTable] || createTableState()).round;
-        persistStore();
+        const r = memoryStore.state.round;
+        memoryStore.state.phase = 'result';
+        memoryStore.state.resultAnnouncedRound = Math.max(memoryStore.state.resultAnnouncedRound || 0, r);
+        hostSelectedRound = r;
+        broadcastSync();
         renderHostView();
       });
 
       document.getElementById('btn-next-round').addEventListener('click', () => {
-        TABLES.forEach((t) => {
-          const ts = memoryStore.tables[t];
-          if (ts.round < MAX_ROUNDS) {
-            ts.round += 1;
-            ts.phase = 'select';
-          } else {
-            ts.phase = 'fill';
-          }
-        });
-        hostSelectedRound = (memoryStore.tables[hostSelectedTable] || createTableState()).round;
-        selectedTargetForRound = null;
-        draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
-        persistStore();
-        renderHostView();
+        if (memoryStore.state.round < MAX_ROUNDS) {
+          memoryStore.state.round += 1;
+          memoryStore.state.phase = 'select';
+          hostSelectedRound = memoryStore.state.round;
+          selectedTargetForRound = null;
+          draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
+          broadcastSync();
+          renderHostView();
+        } else {
+          memoryStore.state.phase = 'fill';
+          broadcastSync();
+          renderHostView();
+        }
       });
 
       document.getElementById('btn-to-fill-phase').addEventListener('click', () => {
-        TABLES.forEach((t) => { memoryStore.tables[t].phase = 'fill'; });
-        persistStore();
+        memoryStore.state.phase = 'fill';
+        broadcastSync();
         renderHostView();
       });
 
       document.getElementById('btn-end-game').addEventListener('click', () => {
-        TABLES.forEach((t) => { memoryStore.tables[t].phase = 'ended'; });
+        memoryStore.state.phase = 'ended';
         playerArchiveRound = 1;
-        persistStore();
+        broadcastSync();
         renderHostView();
       });
 
@@ -1260,18 +1220,19 @@
         playerArchiveRound = 1;
         selectedTargetForRound = null;
         draftCoins = { 1: 0, 2: 0, 3: 0, 5: 0, 10: 0 };
-        persistStore();
+        broadcastSync();
         showToast('全データをリセットしました', 'info');
         renderHostView();
       });
 
+      // 管理者モーダル
       document.getElementById('btn-cancel-admin').addEventListener('click', closeAdminModal);
       document.getElementById('btn-confirm-admin').addEventListener('click', () => {
         const input = document.getElementById('admin-passcode-input');
         if (input.value === ADMIN_PASSCODE) {
-          currentUser = { id: 'host_admin', name: 'ホスト', tableId: 'A', role: 'host' };
+          currentUser = { id: 'host_admin', name: 'ホスト', role: 'host' };
           closeAdminModal();
-          persistStore({ skipRemote: true });
+          broadcastSync();
           switchView('host');
         } else {
           showToast('パスコードが違います', 'error');
@@ -1294,14 +1255,17 @@
       modal.classList.remove('flex');
     }
 
+    // =========================================================================
+    // 初期化
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      initSyncChannel();
       initEvents();
-      initSyncChannels();
 
       const params = new URLSearchParams(window.location.search);
       const forceAdmin = params.get('admin') === 'true' || params.get('mode') === 'admin';
-      const restored = restoreFromStorageIfAvailable();
 
+      const restored = restoreFromStorageIfAvailable();
       if (forceAdmin) {
         switchView('login');
         openAdminModal();
